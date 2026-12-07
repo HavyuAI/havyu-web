@@ -1,0 +1,22 @@
+// ✅ [FEATURE]: Havyu public knowledge MCP — its own Worker, deployed separately
+// from the havyu.org site so a broken MCP deploy can never touch the website.
+// See README.md in this folder and docs/mcp.md in the app repo.
+{
+  "name": "havyu-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // agents/mcp/server uses AsyncLocalStorage
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Wrangler creates the DNS record and certificate for this on deploy.
+  "routes": [{ "pattern": "mcp.havyu.org", "custom_domain": true }],
+  "workers_dev": true,
+
+  // 60 requests a minute per IP. Normal agent use is ~5–10.
+  // namespace_id is any integer unique within the Cloudflare account.
+  "ratelimits": [
+    { "name": "MCP_RATE_LIMITER", "namespace_id": "2001", "simple": { "limit": 60, "period": 60 } }
+  ],
+
+  "observability": { "enabled": true }
+}

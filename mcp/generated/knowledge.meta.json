@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-07T08:41:28.219Z",
+  "sourceCommit": "b137b590e5665901c6b581c96830a0e73829bd82",
+  "sourceDirty": false,
+  "counts": {
+    "exercises": 121,
+    "categories": 11,
+    "muscles": 9,
+    "evidence": 24,
+    "cardioTypes": 29
+  },
+  "sha256": "d1b35c326f270a311fa5bac7c5a68b1bba3f418d6ba70c662798b60f400df7ec"
+}

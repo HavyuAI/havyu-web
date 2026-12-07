@@ -1,0 +1,22 @@
+{
+  "name": "havyu-mcp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Havyu public knowledge MCP server (mcp.havyu.org). Read-only; no user data.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.35.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.50.0"
+  }
+}
